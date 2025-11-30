@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+ <head>
+ <meta charset="utf-8" />
+ <meta
+ name="viewport"
+ content="width=device-width, initial-scale=1, user-scalable=no"
+ />
+ <title>Carte de Vœux AR</title>
+
+ <!-- A-Frame -->
+ <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+ <!-- MindAR pour A-Frame -->
+ <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+ <!-- animation-mixer pour lire les animations glTF -->
+ <script src="https://cdn.jsdelivr.net/npm/aframe-extras@7.6.0/dist/aframe-extras.min.js"></script>
+
+ <style>
+ body { margin: 0; overflow: hidden; }
+ #loading {
+ position: fixed; inset: 0; display: grid; place-items: center;
+ background: #000; color: #fff; font-family: sans-serif; z-index: 9999;
+ }
+ </style>
+ </head>
+
+ <body>
+ <div id="loading">Chargement AR...</div>
+
+ <a-scene
+ mindar-image="imageTargetSrc: targets.mind; autoStart: true;"
+ renderer="colorManagement: true, physicallyCorrectLights"
+ vr-mode-ui="enabled: false"
+ device-orientation-permission-ui="enabled: false"
+ loading-screen="enabled:false"
+ >
+ <a-assets>
+ <a-asset-item id="fx" src="feu_artifice.glb"></a-asset-item>
+ </a-assets>
+
+ <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+ <!-- Cible 0 = l’unique image de targets.mind -->
+ <a-entity mindar-image-target="targetIndex: 0">
+ <a-gltf-model
+ src="#fx"
+ position="0 0 0.15"
+ rotation="0 0 0"
+ scale="0.7 0.7 0.7"
+ animation-mixer="loop: repeat"
+ ></a-gltf-model>
+ </a-entity>
+ </a-scene>
+
+ <script>
+ const scene = document.querySelector("a-scene");
+ scene.addEventListener("loaded", () => {
+ document.getElementById("loading").style.display = "none";
+ });
+ </script>
+ </body>
+</html>
